@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { margin: 0; background: #000; }
+    </style>
+</head>
+<body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="ksaimanim.js"></script>
+    <script>
+        const Manim = window.Manim
+        class Sample1 extends Manim.Scene {
+            async construct() {
+                const c = new Manim.Circle(1, '#FF6B6B');
+                this.add(c)
+
+                this.play(new Manim.Create(c));
+                this.wait(1);
+            }
+        }
+
+        const scene = new Sample1(document.body);
+        scene.execute();
+    </script>
+</body>
+</html>
